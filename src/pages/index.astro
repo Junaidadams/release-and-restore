@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Methods from "../components/Methods.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import AboutTherapist from "../components/AboutTherapist.astro";
+import MiniFaq from "../components/MiniFaq.astro";
+import LocationAreas from "../components/LocationAreas.astro";
+import { pages } from "../../constants.js";
+
+const page = pages.find((p) => p.path === "/")!;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <Hero />
+  <Methods />
+  <HowItWorks />
+  <AboutTherapist />
+  <LocationAreas />
+  <MiniFaq />
+</BaseLayout>

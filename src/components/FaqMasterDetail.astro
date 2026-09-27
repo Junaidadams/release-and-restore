@@ -1,0 +1,116 @@
+---
+import { faqs } from "../../constants.js";
+---
+
+<section class="bg-section-a py-20">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <p
+          class="font-author text-sm font-semibold uppercase tracking-wide text-heading/60"
+        >
+          Answer
+        </p>
+        <div id="faq-answer" class="mt-4">
+          {
+            faqs.map((faq, index) => (
+              <div
+                class:list={[
+                  "faq-panel",
+                  index === 0 ? "block" : "hidden",
+                ]}
+                data-index={index}
+              >
+                <h2 class="font-cormorant text-3xl font-bold text-heading md:text-4xl">
+                  {faq.question}
+                </h2>
+                <p class="mt-5 font-author text-lg leading-relaxed text-ink/85">
+                  {faq.answer}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <p
+          class="font-author text-sm font-semibold uppercase tracking-wide text-heading/60"
+        >
+          Questions
+        </p>
+        <ul class="mt-4 max-h-[32rem] space-y-3 overflow-y-auto pr-2">
+          {
+            faqs.map((faq, index) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={[
+                    "faq-question flex w-full items-center justify-between gap-4 rounded-xl border p-5 text-left transition",
+                    index === 0
+                      ? "border-heading bg-heading text-white"
+                      : "border-black/10 bg-white text-heading hover:border-heading/40",
+                  ]}
+                  data-index={index}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                >
+                  <span class="font-cabinet text-lg font-semibold">
+                    {faq.question}
+                  </span>
+                  <svg
+                    class="h-5 w-5 shrink-0 transition-transform"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M9 6l6 6-6 6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"></path>
+                  </svg>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initFaqMasterDetail() {
+    const questions = document.querySelectorAll(".faq-question");
+    const panels = document.querySelectorAll(".faq-panel");
+    if (!questions.length) return;
+
+    const select = (index: number) => {
+      questions.forEach((btn, i) => {
+        const active = i === index;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.classList.toggle("border-heading", active);
+        btn.classList.toggle("bg-heading", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-black/10", !active);
+        btn.classList.toggle("bg-white", !active);
+        btn.classList.toggle("text-heading", !active);
+        btn.classList.toggle("hover:border-heading/40", !active);
+      });
+
+      panels.forEach((panel, i) => {
+        panel.classList.toggle("block", i === index);
+        panel.classList.toggle("hidden", i !== index);
+      });
+    };
+
+    questions.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const index = Number((btn as HTMLElement).dataset.index);
+        select(index);
+      });
+    });
+  }
+
+  initFaqMasterDetail();
+</script>

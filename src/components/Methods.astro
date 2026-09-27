@@ -1,0 +1,77 @@
+---
+import { methods } from "../../constants.js";
+import { Image } from "astro:assets";
+---
+
+<section id="methods" class="bg-section-a py-24">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mb-16 max-w-2xl text-center mx-auto">
+      <h2 class="text-4xl font-bold text-heading md:text-5xl font-cormorant">
+        Our Restorative Methods
+      </h2>
+      <span class="h-px w-36 bg-heading block mx-auto mt-6"></span>
+
+      <p class="mt-6 font-author text-lg leading-relaxed text-ink">
+        Our three complementary approaches are designed to help your body
+        release tension, reset your nervous system, and restore its natural
+        balance.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+      {
+        methods.map((tile, index) => (
+          <article
+            class={`group flex flex-col relative transition hover:-translate-y-1 ${index === 1 && "md:translate-y-10 md:hover:translate-y-8"}`}
+          >
+            <div class="flex flex-col justify-between relative p-4 ">
+              <div class="flex w-full justify-between">
+                <Image
+                  src={tile.img}
+                  alt={tile.title}
+                  width={800}
+                  widths={[400, 640, 800]}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  class="rounded-3xl w-full h-52 object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="px-4">
+              <div class="mt-4">
+                {" "}
+                <h3 class="font-cormorant text-2xl font-bold text-heading">
+                  {tile.title}
+                </h3>
+              </div>
+              <p class="flex-1 font-author text-base leading-relaxed text-ink">
+                {tile.summary}
+              </p>
+              <a
+                href={tile.href}
+                aria-label={`Learn more about ${tile.title}`}
+                class="mt-6 inline-flex items-center gap-2 font-author text-sm font-semibold text-heading"
+              >
+                Learn more about {tile.title}
+                <svg
+                  class="h-4 w-4 transition group-hover:translate-x-1"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12h14M12 5l7 7-7 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

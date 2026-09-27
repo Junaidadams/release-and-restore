@@ -1,0 +1,71 @@
+---
+import { contact } from "../../constants.js";
+
+interface Props {
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  heading = "Bowen & TRE® provider in Somerset West",
+  intro = "Release & Restore is based in Somerset West, Western Cape. Clients visit for Bowen Therapy, Emmett Technique and TRE® from across the Helderberg — no need to search for a provider far from home.",
+} = Astro.props;
+
+const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(contact.mapQuery || contact.address)}&output=embed`;
+---
+
+<section class="bg-white py-20">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2 lg:items-center">
+    <div>
+      <p class="font-author text-xs font-semibold uppercase tracking-[0.2em] text-heading/50">
+        Location &amp; areas served
+      </p>
+      <h2 class="mt-3 font-cormorant text-3xl font-bold text-heading md:text-4xl">
+        {heading}
+      </h2>
+      <p class="mt-4 font-author text-lg leading-relaxed text-ink">
+        {intro}
+      </p>
+      <ul class="mt-6 flex flex-wrap gap-2">
+        {
+          contact.areasServed.map((area) => (
+            <li class="rounded-full border border-heading/20 bg-section-a px-4 py-1.5 font-author text-sm font-semibold text-heading">
+              {area}
+            </li>
+          ))
+        }
+      </ul>
+      <dl class="mt-8 space-y-2 font-author text-sm text-heading/80">
+        <div class="flex gap-2">
+          <dt class="font-semibold">Address:</dt>
+          <dd>{contact.address}</dd>
+        </div>
+        <div class="flex gap-2">
+          <dt class="font-semibold">Hours:</dt>
+          <dd>Mon–Fri, 08:00–17:00</dd>
+        </div>
+        <div class="flex gap-2">
+          <dt class="font-semibold">Book:</dt>
+          <dd>
+            <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-80">
+              WhatsApp {contact.whatsappNumber}
+            </a>
+            {" · "}
+            <a href={`mailto:${contact.email}`} class="underline underline-offset-4 hover:opacity-80">
+              {contact.email}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <div class="overflow-hidden rounded-lg border border-gray-200 shadow-sm">
+      <iframe
+        title={`Map — ${contact.address}`}
+        src={mapEmbed}
+        class="h-[380px] w-full border-0"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+  </div>
+</section>

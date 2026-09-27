@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MethodHero from "../components/MethodHero.astro";
+import AboutIntro from "../components/AboutIntro.astro";
+import Philosophy from "../components/Philosophy.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import { pages, aboutSummaryBanner } from "../../constants.js";
+import { Image } from "astro:assets";
+
+const page = pages.find((p) => p.path === "/about")!;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <MethodHero
+    title="About Marion"
+    subtitle="Gentle, experienced bodywork therapy to help you release tension, restore balance and move with greater freedom."
+  />
+
+  <AboutIntro />
+  <section class="bg-section-a md:py-16">
+    <div class="mx-auto max-w-4xl px-0 md:px-6">
+      <Image
+        src={aboutSummaryBanner}
+        alt="Marion therapy overview"
+        width={1200}
+        height={600}
+        sizes="(max-width: 768px) 100vw, 75vw"
+        class="w-full h-auto rounded-xl shadow-lg object-cover"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <Philosophy />
+  <ClosingCta />
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MethodHero from "../components/MethodHero.astro";
+import FaqMasterDetail from "../components/FaqMasterDetail.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import { pages, faqs } from "../../constants.js";
+
+const page = pages.find((p) => p.path === "/faq")!;
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout title={page.title} description={page.description} jsonLd={faqJsonLd}>
+  <MethodHero
+    title="Frequently Asked Questions"
+    subtitle="Answers to the questions clients ask most. Still curious? Reach out any time — we're happy to help."
+  />
+
+  <FaqMasterDetail />
+
+  <ClosingCta />
+</BaseLayout>

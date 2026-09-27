@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@theme {
+  --color-main-grey: #4c606b;
+  --color-tea-green: #deecd5;
+  --color-midnight: #1e152a;
+  --color-mainWhite: #fffdfd;
+}
+
+@theme {
+  --color-heading: #001f5c;
+  --color-section-a: #fffdf7;
+  --color-section-b: #f6f7f9;
+  --color-ink: #000000;
+}
+
+@theme {
+  --font-cabinet: "CabinetGrotesk", sans-serif;
+}
+
+@theme {
+  --font-author: "Author", sans-serif;
+}
+
+@theme {
+  --font-cormorant: "CormorantGaramond", serif;
+}

@@ -1,0 +1,219 @@
+---
+import { navigationLinks } from "../../constants.js";
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+---
+
+<nav
+  class="bg-section-a sticky top-0 z-50 flex h-20 flex-row items-center justify-between border-b border-black/5 px-6"
+>
+  <a href="/" aria-label="Release & Restore — home" class="font-cabinet text-xl font-bold text-heading">
+    <Image src={logo} alt="Release and Restore logo" class="h-15 w-auto object-contain" loading="eager" />
+  </a>
+
+  <ul class="hidden flex-row space-x-6 lg:flex">
+    {
+      navigationLinks.map((link) => (
+        <li class="relative">
+          {link.submenu ? (
+            <button
+              type="button"
+              class="desktop-nav-toggle inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-author text-sm font-medium text-heading focus:outline-none"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              {link.label}
+              <svg
+                class="h-4 w-4 text-heading transition-transform duration-200"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                />
+              </svg>
+            </button>
+          ) : (
+            <a
+              class="font-author text-sm font-medium text-heading"
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          )}
+          {link.submenu && (
+            <ul class="desktop-submenu absolute left-0 top-full z-50 grid min-w-48 grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out">
+              <li class="overflow-hidden">
+                <div class="rounded-xl bg-section-a ">
+                  <ul>
+                    {link.submenu.map((sublink) => (
+                      <li>
+                        <a
+                          class="font-author text-sm text-heading block rounded-lg px-3 py-2 transition hover:bg-section-b"
+                          href={sublink.href}
+                        >
+                          {sublink.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+
+  <button
+    id="mobile-menu-toggle"
+    class="lg:hidden"
+    type="button"
+    aria-label="Open menu"
+    aria-controls="mobile-drawer"
+    aria-expanded="false"
+  >
+    <svg
+      id="menu-icon-open"
+      class="h-8 w-8 text-heading"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+    </svg>
+    <svg
+      id="menu-icon-close"
+      class="hidden h-8 w-8 text-heading"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M6 18 18 6M6 6l12 12"></path>
+    </svg>
+  </button>
+</nav>
+
+<div
+  id="mobile-backdrop"
+  class="fixed inset-0 z-40 bg-black/40 opacity-0 transition-opacity duration-300 pointer-events-none lg:hidden"
+  aria-hidden="true"
+>
+</div>
+
+<div
+  id="mobile-drawer"
+  class="fixed inset-y-0 right-0 z-50 w-72 translate-x-full bg-section-a shadow-2xl transition-transform duration-300 lg:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+>
+  <div
+    class="flex h-20 items-center justify-between border-b border-black/5 px-6"
+  >
+    <a href="/" aria-label="Release & Restore — home" class="font-cabinet text-xl font-bold text-heading">
+      <Image src={logo} alt="Release and Restore logo" class="h-15 w-auto object-contain" loading="eager" />
+    </a>
+    <button
+      id="mobile-drawer-close"
+      class="lg:hidden"
+      type="button"
+      aria-label="Close menu"
+    >
+      <svg
+        class="h-8 w-8 text-heading"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18 18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  <ul class="flex flex-col px-6 py-4">
+    {
+      navigationLinks.map((link) => (
+        <li class="border-b border-black/5 last:border-b-0">
+          {link.submenu ? (
+            <div>
+              <button
+                class="mobile-accordion-toggle flex w-full items-center justify-between py-4"
+                type="button"
+                aria-expanded="false"
+              >
+                <span class="font-author text-sm font-medium text-heading">
+                  {link.label}
+                </span>
+                <svg
+                  class="mobile-chevron h-4 w-4 text-heading transition-transform duration-200"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="2"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                  />
+                </svg>
+              </button>
+              <ul class="mobile-submenu grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                <li class="overflow-hidden">
+                  <ul>
+                    {link.submenu.map((sublink) => (
+                      <li>
+                        <a
+                          class="mobile-drawer-link font-author text-sm text-heading block py-2 pl-4"
+                          href={sublink.href}
+                        >
+                          {sublink.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          ) : (
+            <a
+              class="mobile-drawer-link font-author text-sm font-medium text-heading block py-4"
+              href={link.href}
+            >
+              {link.label}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  import { initNavbar } from "../scripts/navbar.js";
+  initNavbar();
+</script>

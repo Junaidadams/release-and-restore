@@ -1,0 +1,11 @@
+---
+import Contact from "../components/Contact.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pages } from "../../constants.js";
+
+const page = pages.find((p) => p.path === "/contact")!;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <Contact />
+</BaseLayout>

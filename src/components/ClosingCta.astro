@@ -1,0 +1,20 @@
+---
+import Button from "./Button.astro";
+
+const { label = "Book your consultation", href = "/contact" } = Astro.props;
+---
+
+<section class="bg-heading py-20">
+  <div class="mx-auto max-w-3xl px-6 text-center">
+    <h2 class="font-cormorant text-3xl font-bold text-white md:text-4xl">
+      Ready to begin?
+    </h2>
+    <p class="mt-4 font-author text-lg leading-relaxed text-white/80">
+      Reach out through the contact form or by phone to find a time that suits
+      you and discover which approach feels right for your body.
+    </p>
+    <Button variant="inverse" href={href} class="mt-8">
+      {label}
+    </Button>
+  </div>
+</section>

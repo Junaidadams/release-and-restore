@@ -1,0 +1,64 @@
+---
+import { howItWorks } from "../../constants.js";
+import { Image } from "astro:assets";
+---
+
+<section class="bg-section-a py-24">
+  <div
+    class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-2"
+  >
+    <div>
+      <h2 class="font-cormorant text-4xl font-bold text-heading md:text-5xl">
+        {howItWorks.heading}
+      </h2>
+      <p class="mt-4 max-w-lg font-author text-lg leading-relaxed text-ink">
+        {howItWorks.description}
+      </p>
+
+      <ol class="mt-10 space-y-8">
+        {
+          howItWorks.steps.map((step, index) => (
+            <li class="flex gap-5">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-heading/5 text-heading ring-1 ring-heading/10">
+                <svg
+                  class="h-6 w-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d={step.icon} />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-cabinet text-xl font-bold text-heading">
+                  <span class="mr-2 text-heading/40">
+                    {String(index + 1).padStart(2, "0")}.
+                  </span>
+                  {step.title}
+                </h3>
+                <p class="mt-1 font-author text-base leading-relaxed text-ink">
+                  {step.description}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="relative">
+      <Image
+        src={howItWorks.image}
+        alt={howItWorks.alt}
+        width={800}
+        widths={[400, 640, 800]}
+        sizes="(max-width: 1024px) 100vw, 50vw"
+        class="max-h-[400px] w-full object-cover shadow-lg"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { methods } from "../../constants.js";
+import MethodHero from "./MethodHero.astro";
+import MethodSections from "./MethodSections.astro";
+import ClosingCta from "./ClosingCta.astro";
+import LocationAreas from "./LocationAreas.astro";
+
+const bowen = methods.find((m) => m.key === "bowen")!;
+const emmet = methods.find((m) => m.key === "emmet")!;
+---
+
+<main>
+  <MethodHero
+    title="Bowen & Emmett"
+    subtitle="Gentle Bowen Therapy and Emmett Technique in Somerset West — two complementary approaches that ease tension, restore balance and support natural healing."
+  />
+
+  <MethodSections method={bowen} />
+  <MethodSections method={emmet} />
+
+  <LocationAreas
+    heading="Bowen provider in Somerset West"
+    intro="Searching for a Bowen provider near you? Bowen Therapy and Emmett Technique sessions are offered in Somerset West, with clients visiting from Strand, Gordon's Bay, Stellenbosch and across the Helderberg."
+  />
+
+  <ClosingCta />
+</main>

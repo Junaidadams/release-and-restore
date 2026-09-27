@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+---
+
+<BaseLayout title="Page not found - Release & Restore" robots="noindex">
+  <section class="bg-section-a flex min-h-[70vh] items-center py-32">
+    <div class="mx-auto max-w-2xl px-6 text-center">
+      <h1 class="font-cormorant text-5xl font-bold text-heading md:text-6xl">
+        Page not found
+      </h1>
+      <span class="mx-auto mt-6 block h-px w-36 bg-heading"></span>
+      <p class="mt-6 font-author text-lg leading-relaxed text-ink">
+        The page you're looking for may have moved or no longer exists. Let's
+        get you back to somewhere helpful.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <Button href="/">Return home</Button>
+        <Button variant="ghost" href="/contact">Get in touch</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

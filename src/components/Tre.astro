@@ -1,0 +1,22 @@
+---
+import { methods } from "../../constants.js";
+import MethodHero from "./MethodHero.astro";
+import MethodSections from "./MethodSections.astro";
+import ClosingCta from "./ClosingCta.astro";
+import LocationAreas from "./LocationAreas.astro";
+
+const tre = methods.find((m) => m.key === "tre")!;
+---
+
+<main>
+  <MethodHero
+    title={tre.title}
+    subtitle={tre.subtitle}
+  />
+  <MethodSections method={tre} />
+  <LocationAreas
+    heading="TRE® provider in Somerset West"
+    intro="Looking for a TRE® provider near you? Guided Tension & Trauma Releasing Exercises sessions are offered in Somerset West, welcoming clients from Strand, Gordon's Bay, Stellenbosch and across the Helderberg."
+  />
+  <ClosingCta />
+</main>

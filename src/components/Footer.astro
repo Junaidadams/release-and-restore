@@ -1,0 +1,141 @@
+---
+import { site, navigationLinks, footer } from "../../constants.js";
+---
+
+<footer class="bg-heading py-16 text-white">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 md:grid-cols-4">
+    <div class="md:col-span-2">
+      <a href="/" aria-label="Release & Restore — home" class="font-cabinet text-2xl font-bold">
+        {site.name}
+      </a>
+      <p class="mt-4 max-w-sm font-author text-sm leading-relaxed text-white/70">
+        {footer.description}
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-cabinet text-sm font-bold uppercase tracking-[0.2em] text-white/50">
+        {footer.exploreTitle}
+      </h3>
+      <ul class="mt-4 space-y-3">
+        {
+          navigationLinks.map((link) => (
+            <li>
+              {link.submenu ? (
+                <div>
+                  <button
+                    type="button"
+                    class="footer-toggle inline-flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-author text-sm text-white/80 transition hover:text-white"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                  >
+                    {link.label}
+                    <svg
+                      class="h-3 w-3 transition-transform duration-200"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="2"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                      />
+                    </svg>
+                  </button>
+                  <ul
+                    class="footer-submenu grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
+                  >
+                    <li class="overflow-hidden">
+                      <ul class="mt-2 space-y-2 border-l border-white/15 pl-3">
+                        {link.submenu.map((sublink) => (
+                          <li>
+                            <a
+                              href={sublink.href}
+                              class="font-author text-xs text-white/60 transition hover:text-white"
+                            >
+                              {sublink.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              ) : (
+                <a
+                  href={link.href}
+                  class="font-author text-sm text-white/80 transition hover:text-white"
+                >
+                  {link.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="font-cabinet text-sm font-bold uppercase tracking-[0.2em] text-white/50">
+        {footer.contactTitle}
+      </h3>
+      <ul class="mt-4 space-y-3 font-author text-sm text-white/80">
+        <li>
+          <a href={`mailto:${footer.email}`} class="transition hover:text-white">
+            {footer.email}
+          </a>
+        </li>
+        <li>
+          <a href={footer.phoneHref} class="transition hover:text-white">
+            {footer.phone}
+          </a>
+        </li>
+        <li>{footer.address}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-12 max-w-7xl border-t border-white/10 px-6 pt-8">
+    <p class="font-author text-xs text-white/50">
+      &copy; {new Date().getFullYear()} {site.name}. {footer.copyright}
+    </p>
+  </div>
+</footer>
+
+<script>
+  const footerToggles = document.querySelectorAll(".footer-toggle");
+
+  function closeFooterMenus(except: Element | null = null) {
+    footerToggles.forEach((btn) => {
+      if (btn === except) {
+        return;
+      }
+      btn.setAttribute("aria-expanded", "false");
+      btn.querySelector("svg")?.classList.remove("rotate-180");
+      btn.nextElementSibling?.classList.remove("grid-rows-[1fr]");
+      btn.nextElementSibling?.classList.add("grid-rows-[0fr]");
+    });
+  }
+
+  footerToggles.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = btn.getAttribute("aria-expanded") === "true";
+      closeFooterMenus(btn);
+      btn.setAttribute("aria-expanded", String(!open));
+      btn.querySelector("svg")?.classList.toggle("rotate-180", !open);
+      btn.nextElementSibling?.classList.toggle("grid-rows-[0fr]", open);
+      btn.nextElementSibling?.classList.toggle("grid-rows-[1fr]", !open);
+    });
+  });
+
+  document.addEventListener("click", (e: Event) => {
+    const target = e.target as HTMLElement | null;
+    if (target && !target.closest(".footer-toggle")) {
+      closeFooterMenus();
+    }
+  });
+</script>

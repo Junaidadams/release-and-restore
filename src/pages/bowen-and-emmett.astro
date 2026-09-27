@@ -1,0 +1,11 @@
+---
+import BowenAndEmmett from "../components/BowenAndEmmett.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pages } from "../../constants.js";
+
+const page = pages.find((p) => p.path === "/bowen-and-emmett")!;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <BowenAndEmmett />
+</BaseLayout>

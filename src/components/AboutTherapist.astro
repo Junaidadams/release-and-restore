@@ -1,0 +1,68 @@
+---
+import { about } from "../../constants.js";
+import Button from "./Button.astro";
+import { Image } from "astro:assets";
+---
+
+<section class="bg-section-b py-24">
+  <div
+    class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-2"
+  >
+    <div class="relative">
+      <div class="absolute -left-6 -top-6 h-full w-full bg-heading/5"></div>
+      <div class="relative aspect-[4/5] overflow-hidden shadow-lg">
+        <Image
+          src={about.image}
+          alt={about.alt}
+          width={600}
+          height={750}
+          widths={[400, 600]}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          class="h-full w-full object-cover object-left"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <div>
+      <h2 class="font-cormorant text-4xl font-bold text-heading md:text-5xl">
+        {about.name}
+      </h2>
+      <p class="mt-4 font-author text-lg leading-relaxed text-ink">
+        {about.bio}
+      </p>
+
+      <ul class="mt-10 space-y-6">
+        {
+          about.features.map((feature) => (
+            <li class="flex gap-4">
+              <svg
+                class="mt-1 h-5 w-5 shrink-0 text-heading"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+              <div>
+                <h3 class="font-cabinet text-lg font-bold text-heading">
+                  {feature.title}
+                </h3>
+                <p class="font-author text-base text-ink">
+                  {feature.description}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <Button href={about.cta.href} class="mt-10 inline-block rounded-none">
+        {about.cta.label}
+      </Button>
+    </div>
+  </div>
+</section>

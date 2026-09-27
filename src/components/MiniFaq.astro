@@ -1,0 +1,47 @@
+---
+import { faqs } from "../../constants";
+import FaqList from "./FaqList.astro";
+---
+
+<section class="bg-section-b border-b border-gray-200">
+  <div class="mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8 z-10 relative">
+    <div
+      class="grid grid-cols-1 gap-12 lg:grid-cols-2 bg-heading p-8 rounded-4xl"
+    >
+      <div class="justify-between flex flex-col">
+        <div>
+          <h2 class="font-cormorant text-4xl font-bold text-white md:text-5xl">
+            Frequently Asked
+          </h2>
+          <p class="mt-4 font-author text-lg leading-relaxed text-white">
+            Here are some common questions that clients tend to ask. Have more
+            questions? Please feel free to reach out via the contact page or
+            message us on whatsapp directly.
+          </p>
+        </div>
+        <a
+          href="/faq"
+          aria-label="Read answers to frequently asked questions"
+          class="mt-6 inline-flex items-center gap-2 font-author text-xl font-semibold text-white"
+        >
+          Read answers to common questions
+          <svg
+            class="h-6 w-6 transition group-hover:translate-x-1"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M5 12h14M12 5l7 7-7 7"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="mx-auto px-4">
+        <FaqList faqs={faqs.slice(0, 4)} isMini={true} />
+      </div>
+    </div>
+  </div>
+</section>

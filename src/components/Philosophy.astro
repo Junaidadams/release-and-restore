@@ -1,0 +1,33 @@
+---
+import { philosophy } from "../../constants.js";
+---
+
+<section class="bg-section-b py-24">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mb-14 max-w-2xl">
+      <h2
+        class="font-cormorant text-4xl font-bold text-heading md:text-5xl"
+      >
+        {philosophy.heading}
+      </h2>
+      <p class="mt-5 font-author text-lg leading-relaxed text-ink">
+        {philosophy.intro}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        philosophy.principles.map((principle) => (
+          <div class="bg-white p-8 shadow-sm ring-1 ring-black/5">
+            <h3 class="font-cormorant text-2xl font-bold text-heading">
+              {principle.title}
+            </h3>
+            <p class="mt-4 font-author text-base leading-relaxed text-ink/80">
+              {principle.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,120 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  method: {
+    title: string;
+    img: ImageMetadata;
+    logo: ImageMetadata;
+    introduction: string[];
+    reasons: { heading: string; items: string[] };
+    approach: string;
+    closing: string;
+    external?: { label: string; href: string };
+  };
+}
+
+const { method } = Astro.props;
+---
+
+<section class="bg-section-a py-24">
+  <div
+    class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-2"
+  >
+    <div class="relative">
+      <div class="absolute -left-6 -top-6 h-full w-full bg-heading/5"></div>
+      <Image
+        src={method.img}
+        alt={method.title}
+        width={800}
+        widths={[400, 640, 800]}
+        sizes="(max-width: 1024px) 100vw, 50vw"
+        class="relative h-full w-full object-cover object-center shadow-lg"
+        loading="lazy"
+      />
+    </div>
+
+    <div>
+      <span class="inline-flex items-center gap-3">
+        <Image src={method.logo} alt={`${method.title} logo`} class="contain h-10 w-auto md:h-12" />
+        <h2 class="font-cormorant text-4xl font-bold text-heading md:text-5xl">
+          {method.title}
+        </h2>
+      </span>
+      <div class="mt-6 space-y-4">
+        {
+          method.introduction.map((para) => (
+            <p class="font-author text-lg leading-relaxed text-ink">{para}</p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-section-b py-24">
+  <div class="mx-auto max-w-5xl px-6">
+    <div class="mb-12 max-w-2xl mx-auto">
+      <h2
+        class="font-cormorant text-3xl font-bold text-heading md:text-4xl text-center"
+      >
+        {method.reasons.heading}
+      </h2>
+      <span class="mt-6 block h-px w-36 mx-auto bg-heading"></span>
+    </div>
+
+    <ul
+      class="mx-auto grid max-w-2xl grid-cols-1 gap-x-3 gap-y-5 md:grid-cols-2"
+    >
+      {
+        method.reasons.items.map((item) => (
+          <li class="flex items-start gap-4">
+            <svg
+              class="mt-1 h-5 w-5 shrink-0 text-heading"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="font-author text-lg leading-snug text-ink">
+              {item}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="bg-section-b pb-24">
+  <div class="mx-auto max-w-3xl px-6 text-center">
+    <h2 class="font-cormorant text-3xl font-bold text-heading md:text-4xl mb-6">
+      Approach
+    </h2>
+    <p class="font-author text-lg leading-relaxed text-ink">
+      {method.approach}
+    </p>
+    <p
+      class="mt-10 border-t border-black/10 pt-10 font-cormorant text-2xl font-medium italic text-heading md:text-3xl"
+    >
+      {method.closing}
+    </p>
+    {method.external && (
+      <p class="mt-6 font-author text-sm text-ink/80">
+        External reference:{" "}
+        <a
+          href={method.external.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-heading underline underline-offset-4 hover:opacity-80"
+        >
+          {method.external.label}
+        </a>
+      </p>
+    )}
+  </div>
+</section>

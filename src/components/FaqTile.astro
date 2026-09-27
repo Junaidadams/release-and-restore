@@ -1,0 +1,40 @@
+---
+const { faq, isMini } = Astro.props;
+---
+
+<div
+  class="group overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition hover:border-heading/30"
+>
+  <button
+    type="button"
+    class={`faq-toggle flex w-full cursor-pointer list-none items-center justify-between gap-4 font-cabinet ${isMini ? "p-4 text-sm" : "p-5 text-lg"} font-semibold text-heading focus:outline-none`}
+    aria-expanded="false"
+  >
+    <span>{faq.question}</span>
+    <span
+      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-heading/5 text-heading transition duration-300"
+    >
+      <svg
+        class="h-6 w-6 rotate-90 transition-transform duration-300"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M5 12h14M12 5l7 7-7 7"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+    </span>
+  </button>
+  <div
+    class="faq-answer grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
+  >
+    <div class="overflow-hidden">
+      <p class="px-5 pb-5 text-base leading-relaxed text-ink/80">
+        {faq.answer}
+      </p>
+    </div>
+  </div>
+</div>

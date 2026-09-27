@@ -1,0 +1,36 @@
+---
+import FaqTile from "./FaqTile.astro";
+
+interface Props {
+  faqs: { question: string; answer: string }[];
+  isMini?: boolean;
+}
+
+const { faqs, isMini = false } = Astro.props;
+---
+
+<div class="space-y-4">
+  {faqs.map((faq) => <FaqTile faq={faq} isMini={isMini} />)}
+</div>
+
+<script>
+  function initFaqToggle() {
+    const toggles = document.querySelectorAll(".faq-toggle");
+
+    toggles.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        const svg = btn.querySelector("svg");
+        svg?.classList.toggle("rotate-180", !expanded);
+        svg?.classList.toggle("rotate-90", expanded);
+        const answer = btn.nextElementSibling;
+        answer?.classList.toggle("grid-rows-[0fr]", expanded);
+        answer?.classList.toggle("grid-rows-[1fr]", !expanded);
+      });
+    });
+  }
+
+  initFaqToggle();
+</script>

@@ -1,0 +1,11 @@
+---
+import Tre from "../components/Tre.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { pages } from "../../constants.js";
+
+const page = pages.find((p) => p.path === "/tre")!;
+---
+
+<BaseLayout title={page.title} description={page.description}>
+  <Tre />
+</BaseLayout>
